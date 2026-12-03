@@ -257,8 +257,10 @@ document.addEventListener('data:changed', updateBadges);
   function tick() {
     if (!localStorage.getItem('rrhh_token')) return;
     const elapsed = Date.now() - lastActivity;
-    if (elapsed >= LOGOUT_AFTER_MS) { hideWarning(); onLogout(); return; }
-    if (elapsed >= WARN_AFTER_MS) showWarning();
+    // Red de empresa: /api/public/sesion-red.js publica la política (2 h o sin límite)
+    const limRed = window.QubiraSesion && window.QubiraSesion.inactividadMs;
+    if (elapsed >= (limRed || LOGOUT_AFTER_MS)) { hideWarning(); onLogout(); return; }
+    if (elapsed >= (limRed ? limRed - 30000 : WARN_AFTER_MS)) showWarning();
 
     const now = Date.now();
     if (now - lastHeartbeatAt >= HEARTBEAT_MS) { lastHeartbeatAt = now; heartbeat(); }
