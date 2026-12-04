@@ -1,5 +1,6 @@
 import { Store } from './storage.js';
 import { renderCalendario } from './calendario.js';
+import { renderPendientes } from './pendientes.js';
 import { renderAuditoria } from './auditoria.js';
 import { renderJerarquia } from './jerarquia.js';
 import { renderDashboard } from './dashboard.js';
@@ -18,6 +19,7 @@ import { contractStatus } from './utils.js';
 
 const VIEWS = {
   dashboard: { render: renderDashboard, title: 'Dashboard', subtitle: 'Resumen general de la Oficina de Recursos Humanos' },
+  pendientes: { render: renderPendientes, title: 'Pendientes', subtitle: 'Documentos que te toca revisar o aprobar como ORH' },
   calendario: { render: renderCalendario, title: 'Calendario', subtitle: 'Reuniones de ORH e interconexión con otras áreas' },
   jerarquia: { render: renderJerarquia, title: 'Mapa jerárquico', subtitle: 'Niveles, cargos, funciones y comunicación entre las áreas de QUBIRA' },
   employees: { render: renderEmployees, title: 'Empleados', subtitle: 'Gestión de datos del personal' },
