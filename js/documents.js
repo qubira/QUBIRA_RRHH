@@ -21,9 +21,23 @@ function previewDocument(url, filename) {
     size: 'lg',
     bodyHtml,
     footerHtml: `
-      <a class="btn btn-secondary" href="${url}" target="_blank">Descargar</a>
+      <span style="font-size:11px;color:var(--text-muted);margin-right:auto">Descargar pide tu verificación en dos pasos y sale con marca de agua.</span>
+      <button class="btn btn-secondary" data-descarga-segura>Descargar 🔒</button>
       <button class="btn btn-primary" data-close>Cerrar</button>
     `,
+  });
+  // Copia controlada: 2FA + marca de agua + auditoría (doc-seguro.js, ISO 27001)
+  document.querySelector('[data-descarga-segura]')?.addEventListener('click', async () => {
+    if (!window.QubiraDoc) { toast('No se pudo cargar la verificación en dos pasos. Recarga la página.', 'error'); return; }
+    const meta = { codigo: '', titulo: filename || 'Documento de personal', restriccion: 'Confidencial' };
+    const ok = await window.QubiraDoc.exigir('descargar', meta);
+    if (!ok) return;
+    try {
+      const blob = await (await fetch(url)).blob();
+      const r = await window.QubiraDoc.marcarArchivo(blob, filename || 'documento', meta, ok.traza);
+      window.QubiraDoc.bajar(r.blob, r.nombre);
+      toast(r.marcado ? 'Copia controlada descargada.' : 'Archivo descargado (este formato no admite marca de agua). Quedó registrado.', 'success');
+    } catch (err) { toast(err.message || 'No se pudo preparar la copia.', 'error'); }
   });
 }
 

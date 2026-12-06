@@ -176,6 +176,10 @@ async function handleDelete(id, numero) {
 
 async function handleDownload(id, numero) {
   try {
+    // La constancia se entrega a terceros (banco, empleador): pide 2FA y queda auditada,
+    // pero no lleva la marca «uso interno» — su validez la da el QR verificable.
+    if (!window.QubiraDoc) { toast('No se pudo cargar la verificación en dos pasos. Recarga la página.', 'error'); return; }
+    if (!(await window.QubiraDoc.exigir('descargar', { codigo: numero, titulo: 'Constancia de trabajo' }))) return;
     const url = await Store.downloadConstanciaPdfUrl(id);
     const a = document.createElement('a');
     a.href = url;
