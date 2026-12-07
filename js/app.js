@@ -1,5 +1,5 @@
 import { Store } from './storage.js';
-import { renderCalendario } from './calendario.js?v=3';
+import { renderCalendario } from './calendario.js?v=4';
 import { renderPendientes } from './pendientes.js';
 import { renderAuditoria } from './auditoria.js';
 import { renderJerarquia } from './jerarquia.js';
